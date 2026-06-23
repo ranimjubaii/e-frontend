@@ -35,16 +35,20 @@ export default function AdminDashboard() {
     navigate("/login");
   };
 
+  const sidebarWidth = isSidebarOpen ? "280px" : window.innerWidth < 768 ? "0px" : "80px";
+
   return (
     <div className="container-fluid p-0 bg-light min-vh-100 d-flex" style={{ backgroundColor: '#fcfdfe' }}>
   
       <div 
         className="bg-dark text-white shadow-lg sticky-top d-flex flex-column transition-all" 
         style={{ 
-          width: isSidebarOpen ? "280px" : "80px", 
+          width: sidebarWidth,
+          minWidth: sidebarWidth,
           height: "100vh", 
           transition: "0.3s ease-in-out",
-          zIndex: 1050
+          zIndex: 1050,
+          overflow: "hidden"
         }}
       >
         <div className="p-4 d-flex align-items-center justify-content-between">
@@ -80,7 +84,7 @@ export default function AdminDashboard() {
               <li className="nav-item mb-2" key={item.id}>
                 <button 
                   className={`nav-link w-100 border-0 py-3 rounded-3 d-flex align-items-center ${activeTab === item.id ? 'active bg-primary shadow-sm' : 'text-white-50 hover-white'}`}
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={() => { setActiveTab(item.id); if(window.innerWidth < 768) setIsSidebarOpen(false); }}
                 >
                   <i className={`bi ${item.icon} fs-5`}></i>
                   {isSidebarOpen && <span className="ms-3">{item.name}</span>}
@@ -101,8 +105,18 @@ export default function AdminDashboard() {
       </div>
 
       {/* MAIN CONTENT AREA */}
-      <div className="flex-grow-1 p-4 p-md-5" style={{ overflowY: "auto" }}>
-        <header className="d-flex justify-content-between align-items-start mb-5">
+      <div className="flex-grow-1 p-3 p-md-5" style={{ overflowY: "auto", overflowX: "hidden" }}>
+
+        {/* MOBILE TOP BAR */}
+        <div className="d-flex d-md-none align-items-center justify-content-between mb-3">
+          <button className="btn btn-sm btn-dark rounded-3" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
+            <i className="bi bi-list fs-5"></i>
+          </button>
+          <span className="fw-bold text-primary">BookNest Admin</span>
+          <i className="bi bi-person-circle fs-3 text-primary"></i>
+        </div>
+
+        <header className="d-none d-md-flex justify-content-between align-items-start mb-5">
           <div>
             <h1 className="fw-bold m-0" style={{ letterSpacing: '-1px', color: colors.deepBlue }}>
               {activeTab === 'overview' && "Welcome back, Admin"}
@@ -121,7 +135,7 @@ export default function AdminDashboard() {
 
         {activeTab === 'overview' && (
           <div className="animate__animated animate__fadeIn">
-            <div className="row g-4 mb-5">
+            <div className="row g-3 mb-4">
               {[
                 { label: "Revenue", value: "$4,250", icon: "bi-cash-stack", color: "primary" },
                 { label: "Sales", value: "312", icon: "bi-cart-check", color: "success" },
@@ -131,12 +145,12 @@ export default function AdminDashboard() {
                 <div className="col-6 col-md-3" key={i}>
                   <div className="card border-0 rounded-4 p-3 h-100 bg-white" style={aliceBlueShadow}>
                     <div className="d-flex align-items-center">
-                      <div className={`bg-${stat.color} bg-opacity-10 p-3 rounded-4 me-3 text-${stat.color}`}>
-                        <i className={`bi ${stat.icon} fs-4`}></i>
+                      <div className={`bg-${stat.color} bg-opacity-10 p-2 rounded-4 me-2 text-${stat.color}`}>
+                        <i className={`bi ${stat.icon} fs-5`}></i>
                       </div>
                       <div>
-                        <small className="text-muted text-uppercase fw-bold" style={{ fontSize: '0.7rem' }}>{stat.label}</small>
-                        <h3 className="fw-bold mb-0" style={{ color: colors.deepBlue }}>{stat.value}</h3>
+                        <small className="text-muted text-uppercase fw-bold" style={{ fontSize: '0.65rem' }}>{stat.label}</small>
+                        <h5 className="fw-bold mb-0" style={{ color: colors.deepBlue }}>{stat.value}</h5>
                       </div>
                     </div>
                   </div>
@@ -144,9 +158,9 @@ export default function AdminDashboard() {
               ))}
             </div>
 
-            <div className="card border-0 rounded-4 p-4 bg-white" style={aliceBlueShadow}>
+            <div className="card border-0 rounded-4 p-3 p-md-4 bg-white" style={aliceBlueShadow}>
               <h5 className="fw-bold mb-4" style={{ color: colors.deepBlue }}>Sales Analytics (Weekly)</h5>
-              <div style={{ width: '100%', height: 350 }}>
+              <div style={{ width: '100%', height: 250 }}>
                 <ResponsiveContainer>
                   <AreaChart data={data}>
                     <defs>
@@ -158,7 +172,7 @@ export default function AdminDashboard() {
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                     <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
                     <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
-                    <Tooltip contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 30px rgba(240, 248, 255, 0.8)' }} />
+                    <Tooltip contentStyle={{ borderRadius: '15px', border: 'none' }} />
                     <Area type="monotone" dataKey="sales" stroke={colors.primary} strokeWidth={4} fillOpacity={1} fill="url(#colorSales)" />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -172,8 +186,8 @@ export default function AdminDashboard() {
             {activeTab === 'books' && <ManageBooks />}
             {activeTab === 'orders' && <ManageOrders />}
             {activeTab === 'users' && <ManageUsers />}
-            {activeTab === 'add-book' && <div className="p-4"><AddBook onSuccess={() => setActiveTab('books')} /></div>}
-            {activeTab === 'add-category' && <div className="p-4"><AddCategory onSuccess={() => setActiveTab('books')} /></div>}
+            {activeTab === 'add-book' && <div className="p-3"><AddBook onSuccess={() => setActiveTab('books')} /></div>}
+            {activeTab === 'add-category' && <div className="p-3"><AddCategory onSuccess={() => setActiveTab('books')} /></div>}
           </div>
         </div>
 
