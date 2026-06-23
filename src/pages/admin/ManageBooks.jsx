@@ -103,7 +103,7 @@ export default function ManageBooks() {
                 <tr key={book.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
                   <td className="ps-4">
                     <img 
-                      src={`http://localhost:5000/uploads/${book.image}`} 
+                      src={`https://e-backend-cydl.onrender.com/uploads/${book.image}`}
                       alt={book.name} 
                       className="shadow-sm border rounded-2"
                       style={{ width: "45px", height: "65px", objectFit: "cover" }} 
@@ -134,19 +134,18 @@ export default function ManageBooks() {
 
                   <td className="text-end pe-4">
                     <div className="d-flex justify-content-end gap-2">
-                      
-                        <button 
-                          className="btn btn-outline-primary btn-sm border-0 rounded-circle p-2 shadow-sm"
-                          onClick={() => handleEditClick(book)}
-                        >
-                          <i className="bi bi-pencil-fill"></i>
-                        </button>
-                        <button 
-                          className="btn btn-outline-danger btn-sm border-0 rounded-circle p-2 shadow-sm"
-                          onClick={() => handleDelete(book.id)}
-                        >
-                          <i className="bi bi-trash3-fill"></i>
-                        </button>
+                      <button 
+                        className="btn btn-outline-primary btn-sm border-0 rounded-circle p-2 shadow-sm"
+                        onClick={() => handleEditClick(book)}
+                      >
+                        <i className="bi bi-pencil-fill"></i>
+                      </button>
+                      <button 
+                        className="btn btn-outline-danger btn-sm border-0 rounded-circle p-2 shadow-sm"
+                        onClick={() => handleDelete(book.id)}
+                      >
+                        <i className="bi bi-trash3-fill"></i>
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -160,7 +159,6 @@ export default function ManageBooks() {
         </div>
       </div>
 
-      {/* --- NEW EDIT MODAL OVERLAY --- */}
       {editingBook && (
         <div className="modal d-block animate__animated animate__fadeIn" style={{ backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1050 }}>
           <div className="modal-dialog modal-dialog-centered">

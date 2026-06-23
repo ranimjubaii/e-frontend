@@ -16,12 +16,12 @@ const data = [
 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState("overview");
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 768);
   const navigate = useNavigate();
 
   const colors = {
     primary: "#0d6efd",
-    deepBlue: "#003366", // The new title shade
+    deepBlue: "#003366",
     aliceBlue: "rgba(240, 248, 255, 1)"
   };
 
@@ -128,7 +128,7 @@ export default function AdminDashboard() {
                 { label: "Books", value: "84", icon: "bi-book", color: "info" },
                 { label: "Growth", value: "+12%", icon: "bi-graph-up-arrow", color: "warning" },
               ].map((stat, i) => (
-                <div className="col-md-3" key={i}>
+                <div className="col-6 col-md-3" key={i}>
                   <div className="card border-0 rounded-4 p-3 h-100 bg-white" style={aliceBlueShadow}>
                     <div className="d-flex align-items-center">
                       <div className={`bg-${stat.color} bg-opacity-10 p-3 rounded-4 me-3 text-${stat.color}`}>
