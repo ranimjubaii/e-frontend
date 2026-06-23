@@ -27,7 +27,7 @@ export default function ProductCard({ product }) {
     if (!cleanPath.startsWith("uploads/")) {
       cleanPath = `uploads/${cleanPath}`;
     }
-    return `http://localhost:5000/${cleanPath}`;
+    return `https://e-backend-cydl.onrender.com/${cleanPath}`;
   };
 
   const handleAddToCart = () => {
